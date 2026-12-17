@@ -6,7 +6,7 @@ Thank you for your interest in contributing to cpdb-rs! This document provides g
 
 ### Prerequisites
 
-- Rust 1.85+ (2024 edition)
+- Rust 1.92+ for the workspace test suite (the default library requires Rust 1.89+)
 - cpdb-libs C library installed on your system
 - Git
 

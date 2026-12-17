@@ -38,7 +38,7 @@ printer discovery to return anything.
 
 ### Prerequisites (default `zbus-backend`)
 
-- Rust **1.85+** (2024 edition).
+- Rust **1.89+** (2024 edition).
 - A running D-Bus session bus.
 - At least one CPDB backend service reachable on that bus for anything
   useful to happen at runtime.

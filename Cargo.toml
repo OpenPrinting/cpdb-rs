@@ -1,28 +1,25 @@
-[workspace]
-members = ["cpdb-sys"]
-
 [package]
 name = "cpdb-rs"
 version = "0.1.1"
 edition = "2024"
+rust-version = "1.89"
 description = "Safe Rust bindings for OpenPrinting cpdb-libs — Common Print Dialog Backends"
-license = "MIT"
-keywords = ["printing", "cups", "openprinting", "dbus", "cpdb"]
-categories = ["api-bindings", "asynchronous", "os::unix-apis"]
-readme = "README.md"
-repository = "https://github.com/OpenPrinting/cpdb-rs"
-homepage = "https://openprinting.github.io/"
 documentation = "https://docs.rs/cpdb-rs"
-rust-version = "1.85"
+readme = "README.md"
+homepage = "https://openprinting.github.io/"
+repository = "https://github.com/OpenPrinting/cpdb-rs"
+license = "MIT"
+keywords = ["cpdb", "cups", "dbus", "openprinting", "printing"]
+categories = ["api-bindings", "asynchronous", "os::unix-apis"]
 exclude = [
-    ".github/",
-    "target",
-    "PRODUCTION_READINESS.md",
-    "RELEASE_GOVERNANCE.md",
-    "PUBLISHING.md",
-    "deny.toml",
-    "rustfmt.toml",
-    ".gitignore",
+  ".github/",
+  "target",
+  "PRODUCTION_READINESS.md",
+  "RELEASE_GOVERNANCE.md",
+  "PUBLISHING.md",
+  "deny.toml",
+  "rustfmt.toml",
+  ".gitignore",
 ]
 
 [package.metadata.docs.rs]
@@ -31,28 +28,10 @@ default-target = "x86_64-unknown-linux-gnu"
 targets = ["x86_64-unknown-linux-gnu"]
 rustdoc-args = ["--cfg", "docsrs"]
 
-[dependencies]
-thiserror = "2.0"
-log = "0.4"
-serde = { version = "1.0", features = ["derive"] }
-zbus = { version = "5.15.0", default-features = false, features = [
-    "tokio",
-], optional = true }
-futures-util = { version = "0.3", optional = true }
-tokio = { version = "1", features = ["rt", "time"], optional = true }
-cpdb-sys = { path = "cpdb-sys", version = "0.1.1", optional = true }
-
 [features]
 default = ["zbus-backend"]
 ffi = ["dep:cpdb-sys"]
-zbus-backend = ["dep:zbus", "dep:tokio", "dep:futures-util"]
-
-[dev-dependencies]
-tempfile = "3.27"
-serde_json = "1.0"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
-libc = "0.2"
-glib-sys = "0.22"
+zbus-backend = ["dep:futures-util", "dep:tokio", "dep:zbus"]
 
 [[example]]
 name = "ffi_basic_usage"
@@ -88,3 +67,30 @@ required-features = ["zbus-backend"]
 name = "print_a_document"
 path = "examples/print_a_document.rs"
 required-features = ["zbus-backend"]
+
+[dependencies]
+cpdb-sys = { path = "cpdb-sys", version = "0.1.1", optional = true }
+futures-util = { version = "0.3", optional = true }
+log = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "2.0"
+tokio = { version = "1", features = ["rt", "time"], optional = true }
+zbus = {
+  version = "6.6.0",
+  default-features = false,
+  features = [
+    "tokio",
+    "proxy",
+  ],
+  optional = true
+}
+
+[dev-dependencies]
+glib-sys = "0.22"
+libc = "0.2"
+serde_json = "1.0"
+tempfile = "3.27"
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt-multi-thread", "time"] }
+
+[workspace]
+members = ["cpdb-sys"]

@@ -25,7 +25,7 @@ use std::task::{Context, Poll};
 use std::time::Duration;
 
 use futures_util::{Stream, StreamExt, stream::SelectAll};
-use zbus::zvariant::OwnedFd;
+use zbus::OwnedFd;
 
 use crate::error::{CpdbError, Result};
 use crate::events::{DiscoveryEvent, PrinterSnapshot};
@@ -141,8 +141,8 @@ impl CpdbClient {
                 Err(_) => continue,
             };
             match PrintBackendProxy::builder(&connection)
-                .destination(bus_name)?
-                .path("/")?
+                .destination(bus_name)
+                .path("/")
                 .build()
                 .await
             {
@@ -199,8 +199,7 @@ impl CpdbClient {
             };
 
             for val in raw_printers {
-                let tuple: std::result::Result<RawPrinterTuple, zbus::zvariant::Error> =
-                    val.0.try_into();
+                let tuple: zbus::Result<RawPrinterTuple> = val.0.try_into();
                 let raw = match tuple {
                     Ok(r) => r,
                     Err(e) => {
@@ -250,8 +249,7 @@ impl CpdbClient {
             };
 
             for val in raw_printers {
-                let tuple: std::result::Result<RawPrinterTuple, zbus::zvariant::Error> =
-                    val.0.try_into();
+                let tuple: zbus::Result<RawPrinterTuple> = val.0.try_into();
                 let raw = match tuple {
                     Ok(r) => r,
                     Err(e) => {
