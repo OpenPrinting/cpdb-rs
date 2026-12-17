@@ -9,8 +9,8 @@
 #![allow(missing_docs)]
 
 use serde::{Deserialize, Serialize};
+use zbus::Type;
 use zbus::proxy;
-use zbus::zvariant::Type;
 
 /// A printer option from `GetAllOptions`. D-Bus signature: `(sssia(s))`.
 #[derive(Debug, Clone, Deserialize, Serialize, Type)]
@@ -78,13 +78,13 @@ pub struct RawPrinter(
 #[proxy(interface = "org.openprinting.PrintBackend", assume_defaults = true)]
 pub trait PrintBackend {
     /// Returns all printers known to this backend.
-    fn get_all_printers(&self) -> zbus::Result<(i32, Vec<(zbus::zvariant::OwnedValue,)>)>;
+    fn get_all_printers(&self) -> zbus::Result<(i32, Vec<(zbus::OwnedVariant,)>)>;
 
     /// Returns the backend name (e.g. "CUPS", "FILE").
     fn get_backend_name(&self) -> zbus::Result<String>;
 
     /// Returns printers matching the current filter settings.
-    fn get_filtered_printer_list(&self) -> zbus::Result<(i32, Vec<(zbus::zvariant::OwnedValue,)>)>;
+    fn get_filtered_printer_list(&self) -> zbus::Result<(i32, Vec<(zbus::OwnedVariant,)>)>;
 
     /// Starts or stops printer discovery. Call `do_listing(true)` to trigger
     /// `PrinterAdded` signals for all known printers.
@@ -163,7 +163,7 @@ pub trait PrintBackend {
         num_settings: i32,
         settings: &[(&str, &str)],
         title: &str,
-    ) -> zbus::Result<(String, zbus::zvariant::OwnedFd)>;
+    ) -> zbus::Result<(String, zbus::OwnedFd)>;
 
     /// Submits a print job via a Unix socket path.
     #[zbus(name = "printSocket")]
